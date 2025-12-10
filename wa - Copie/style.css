@@ -1,0 +1,156 @@
+/* ==========================
+   style.css (corrigé)
+   ========================== */
+
+*{
+  box-sizing:border-box;
+  font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+}
+
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* HEADER */
+header{
+  padding:12px 18px;
+  background:#0b4f6c;
+  color:#fff;
+}
+
+header h1{
+  margin:0;
+  font-size:18px;
+}
+
+main{
+  flex:1;
+  display:flex;
+  gap:12px;
+}
+
+/* PANNEAU LATERAL PC */
+#controls{
+  width:320px;
+  padding:12px;
+  background:#f7f7f7;
+  overflow:auto;
+}
+
+/* MAP */
+#map-container{
+  flex:1;
+}
+
+#map{
+  width:100%;
+  height:100%;
+}
+
+.panel{
+  background:#fff;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.08);
+}
+
+.panel.small{
+  font-size:14px;
+}
+
+.mode{
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  background:#fff;
+  cursor:pointer;
+  margin-right:6px;
+}
+
+.mode.active{
+  background:#0b4f6c;
+  color:#fff;
+  border-color:#0b4f6c;
+}
+
+.actions{
+  margin-top:8px;
+}
+
+.actions button{
+  margin-right:6px;
+  padding:8px 10px;
+  border-radius:6px;
+  border:none;
+  background:#0b4f6c;
+  color:#fff;
+  cursor:pointer;
+}
+
+.popup-media{
+  width:120px;
+  height:auto;
+  margin-right:6px;
+  margin-top:6px;
+  border-radius:4px;
+}
+
+footer{
+  padding:8px 12px;
+  background:#eee;
+  text-align:center;
+}
+
+/* ==========================
+   VERSION MOBILE
+   ========================== */
+@media (max-width: 900px){
+
+  /* Masquer header / footer */
+  header, footer{
+    display:none;
+  }
+
+  /* Menu latéral : caché par défaut */
+  #controls{
+    position:absolute;
+    top:0;
+    left:0;
+    width:85%;
+    max-width:320px;
+    height:100%;
+    background:white;
+    z-index:9999;
+    overflow-y:auto;
+    transform:translateX(-100%);
+    transition:0.3s ease;
+    box-shadow:2px 0 8px rgba(0,0,0,0.25);
+  }
+
+  /* Quand on ouvre */
+  #controls.open{
+    transform:translateX(0);
+  }
+
+  /* Bouton menu mobile */
+  #menuBtn{
+    position:absolute;
+    top:10px;
+    left:10px;
+    z-index:10000;
+    background:#ffffff;
+    padding:8px 12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+  }
+
+  /* Carte plein écran */
+  #map{
+    width:100vw;
+    height:100vh;
+  }
+}
